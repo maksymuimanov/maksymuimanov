@@ -14,4 +14,15 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // Long-lived vendor chunks cache independently of portfolio content changes.
+        manualChunks: {
+          react: ["react", "react-dom", "react-dom/client"],
+          motion: ["motion", "motion/react"],
+        },
+      },
+    },
+  },
 })
