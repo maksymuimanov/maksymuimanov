@@ -17,11 +17,11 @@ npm run preview  # serve the production build
 | Path | What |
 | --- | --- |
 | `src/data/portfolio.ts` | **All content** — profile, links, projects, experience, skills. Edit copy here. |
-| `src/index.css` | Design tokens for the two themes ("Paper" light / "Night shift" dark), grain, utilities. |
+| `src/index.css` | Design tokens: dark engineering palette (default) and a light variant, grain, utilities. |
 | `src/theme/` | Theme provider (persisted in `localStorage`, view-transition reveal). `index.html` applies the theme before first paint. |
-| `src/components/hero/` | Hero and the voxel-bird scene (`voxel-scene.ts`, lazy-loaded; flat SVG fallback without WebGL2). |
+| `src/components/hero/` | Hero: the bit-voxel bird (`voxel-scene.ts`, lazy-loaded, flat SVG fallback without WebGL2), its inspector readouts and the cursor-reactive dot grid. |
 | `src/components/sections/` | Work, About, Experience, Stack, Contact. |
-| `src/components/work/` | Project showcase panels (sticky stacking on large screens). |
+| `src/components/work/` | Project case studies with animated architecture diagrams (`SystemDiagram.tsx`); sticky stacking on large screens. |
 | `src/components/ui/` | Motion primitives: text roll, scramble, magnetic, reveals, scroll-lit words. |
 | `src/lib/bird.ts` | The 16×16 mascot sprite (also `public/m.png`) used by both the SVG and 3D versions. |
 

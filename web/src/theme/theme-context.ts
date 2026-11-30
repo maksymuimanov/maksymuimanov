@@ -11,4 +11,4 @@ export type ThemeContextValue = {
 export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export const THEME_STORAGE_KEY = "mu-theme";
-export const THEME_COLORS: Record<Theme, string> = { dark: "#0b0a09", light: "#ece8df" };
+export const THEME_COLORS: Record<Theme, string> = { dark: "#080b09", light: "#eef2ee" };

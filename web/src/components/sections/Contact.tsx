@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { profile, socials } from "@/data/portfolio";
-import { Accent } from "@/components/sections/SectionHeader";
+import { Accent, SectionHeader } from "@/components/sections/SectionHeader";
 import { RevealLines, FadeIn } from "@/components/ui/Reveal";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { DraggableBird } from "@/components/ui/PixelBird";
@@ -11,11 +11,11 @@ export function Contact() {
     return (
         <section id="contact" aria-labelledby="contact-title" className="relative pt-28 pb-24 md:pt-44 md:pb-32">
             <div className="shell">
-                <p className="eyebrow border-t border-line pt-5 text-fg-3">Contact</p>
+                <SectionHeader index="05" label="contact" labelIsHeading={false} />
 
                 <h2
                     id="contact-title"
-                    className="mt-10 font-display text-[clamp(3.4rem,12.5vw,13rem)] leading-[0.82] font-semibold tracking-[-0.045em] [font-stretch:80%]"
+                    className="mt-10 font-display text-[clamp(3.4rem,12.5vw,13rem)] leading-[0.82] font-semibold tracking-[-0.045em]"
                 >
                     <RevealLines lines={[<>Say <Accent>hello.</Accent></>]} />
                 </h2>

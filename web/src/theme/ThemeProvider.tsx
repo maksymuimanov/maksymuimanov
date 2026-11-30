@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { type Theme, THEME_COLORS, THEME_STORAGE_KEY, ThemeContext } from "@/theme/theme-context";
 
@@ -13,15 +13,6 @@ function applyTheme(theme: Theme) {
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
 }
 
-const readStoredTheme = (): Theme | null => {
-    try {
-        const value = localStorage.getItem(THEME_STORAGE_KEY);
-        return value === "light" || value === "dark" ? value : null;
-    } catch {
-        return null;
-    }
-};
-
 const storeTheme = (theme: Theme) => {
     try {
         localStorage.setItem(THEME_STORAGE_KEY, theme);
@@ -32,19 +23,6 @@ const storeTheme = (theme: Theme) => {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
     const [theme, setTheme] = useState<Theme>(readDocumentTheme);
-
-    // Follow the OS setting until the visitor makes an explicit choice.
-    useEffect(() => {
-        const query = window.matchMedia("(prefers-color-scheme: light)");
-        const onChange = (event: MediaQueryListEvent) => {
-            if (readStoredTheme()) return;
-            const next: Theme = event.matches ? "light" : "dark";
-            applyTheme(next);
-            setTheme(next);
-        };
-        query.addEventListener("change", onChange);
-        return () => query.removeEventListener("change", onChange);
-    }, []);
 
     const toggleTheme = useCallback(
         (origin?: { x: number; y: number }) => {

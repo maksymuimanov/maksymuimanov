@@ -13,11 +13,11 @@ function highlight(line: string): ReactNode[] {
         if (start > last) out.push(line.slice(last, start));
         const [text, annotation, string, keyword, number] = match;
         const className = annotation
-            ? "text-accent-text"
+            ? "text-amber"
             : string
               ? "text-[var(--code-string)]"
               : keyword
-                ? "font-semibold text-fg"
+                ? "text-accent"
                 : number
                   ? "text-[var(--code-number)]"
                   : "text-fg";

@@ -45,7 +45,7 @@ function Word({
     const opacity = useTransform(progress, range, [0.14, 1]);
     return (
         <span className="relative mr-[0.25em]">
-            <motion.span style={{ opacity }} className={cn(accent && "font-serif text-accent-text italic")}>
+            <motion.span style={{ opacity }} className={cn(accent && "text-accent")}>
                 {children}
             </motion.span>
         </span>

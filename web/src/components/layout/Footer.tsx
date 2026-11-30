@@ -7,7 +7,7 @@ export function Footer() {
     const time = useLocalTime(profile.timeZone);
 
     return (
-        <footer className="relative border-t border-line">
+        <footer className="relative border-t border-line md:pb-7">
             <div className="shell grid gap-10 py-12 md:grid-cols-12">
                 <div className="md:col-span-5">
                     <p className="font-display text-2xl font-medium tracking-tight">{profile.name}</p>

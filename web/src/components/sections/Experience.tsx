@@ -11,11 +11,11 @@ export function Experience() {
     return (
         <section id="experience" aria-labelledby="experience-title" className="relative pt-28 md:pt-44">
             <div className="shell">
-                <SectionHeader id="experience-title" label="Experience" title={["Where I've", "worked"]} />
+                <SectionHeader id="experience-title" index="03" label="experience" title={["Where I've", "worked"]} />
 
-                <ol className="mt-16 border-t border-line md:mt-24">
+                <ol className="relative mt-16 border-t border-line pl-7 before:absolute before:top-0 before:bottom-0 before:left-[5px] before:w-px before:bg-line-strong md:mt-24 md:pl-10">
                     {experience.map((item, i) => (
-                        <FadeIn as="li" key={item.role} delay={i * 0.05} className="border-b border-line">
+                        <FadeIn as="li" key={item.role} delay={i * 0.05} className="relative border-b border-line">
                             <Row item={item} isOpen={open === i} onToggle={() => setOpen(open === i ? null : i)} />
                         </FadeIn>
                     ))}
@@ -44,15 +44,19 @@ export function Experience() {
 
 function Row({ item, isOpen, onToggle }: { item: ExperienceItem; isOpen: boolean; onToggle: () => void }) {
     const panelId = useId();
+    const current = item.period.endsWith("now");
 
     const rowClass =
         "group relative grid w-full grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-6 text-left md:py-8 lg:grid-cols-12";
     const columns = (
         <>
-            {/* Hover sweep */}
+            {/* Commit-graph node: phosphor and pulsing for roles that are still running. */}
             <span
                 aria-hidden="true"
-                className="absolute inset-y-0 -left-[var(--gutter)] w-[3px] origin-top scale-y-0 bg-accent transition-transform duration-500 ease-out-expo group-hover:scale-y-100"
+                className={cn(
+                    "absolute top-[2.15rem] -left-7 size-[11px] rounded-full border-2 transition-transform duration-300 group-hover:scale-125 md:top-[2.65rem] md:-left-10",
+                    current ? "animate-pulse-dot border-phosphor bg-phosphor" : "border-line-strong bg-bg group-hover:border-accent",
+                )}
             />
             <span className="eyebrow col-span-2 text-fg-3 tabular-nums lg:col-span-3">{item.period}</span>
             <span className="col-span-1 font-display text-[clamp(1.6rem,3.4vw,3rem)] leading-[0.95] font-semibold tracking-[-0.04em] transition-transform duration-500 ease-out-expo group-hover:translate-x-2 lg:col-span-5">
@@ -70,8 +74,8 @@ function Row({ item, isOpen, onToggle }: { item: ExperienceItem; isOpen: boolean
         return (
             <h3 className={rowClass}>
                 {columns}
-                <span className="eyebrow col-start-2 row-start-2 text-accent-text lg:col-span-1 lg:col-start-12 lg:row-start-auto lg:justify-self-end">
-                    Current
+                <span className="eyebrow col-start-2 row-start-2 text-accent lg:col-span-1 lg:col-start-12 lg:row-start-auto lg:justify-self-end">
+                    running
                 </span>
             </h3>
         );

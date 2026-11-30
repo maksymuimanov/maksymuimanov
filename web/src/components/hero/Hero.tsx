@@ -5,6 +5,8 @@ import { hero, profile, socials } from "@/data/portfolio";
 import { useLocalTime } from "@/hooks/useLocalTime";
 import { HeroVisual } from "@/components/hero/HeroVisual";
 import { HeroName } from "@/components/hero/HeroName";
+import { DotField } from "@/components/hero/DotField";
+import { TypeLine } from "@/components/ui/TypeLine";
 import { Accent } from "@/components/sections/SectionHeader";
 import { EASE_OUT_EXPO, RevealLines } from "@/components/ui/Reveal";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -31,12 +33,16 @@ export function Hero() {
 
     return (
         <section ref={ref} id="top" aria-label="Introduction" className="relative isolate overflow-hidden pt-16">
-            <div className="shell relative flex min-h-[calc(100svh-4rem)] flex-col">
+            <DotField className="-z-10" />
+            <div className="shell relative flex min-h-[calc(100svh-4rem)] flex-col md:min-h-[calc(100svh-5.75rem)]">
                 <motion.div
                     {...fadeUp(0.2)}
                     className="eyebrow relative z-10 flex justify-between gap-4 border-b border-line py-4 text-fg-3"
                 >
-                    <span>Portfolio, {new Date().getFullYear()}</span>
+                    <span>
+                        <span className="text-accent">00</span> / index
+                        <span className="ml-4 hidden text-fg-3/70 sm:inline">portfolio@{new Date().getFullYear()}</span>
+                    </span>
                     <span>
                         {profile.location.split(",")[0]}, PL{" "}
                         <span className="text-fg tabular-nums" aria-label={`Local time ${time}`}>
@@ -49,8 +55,9 @@ export function Hero() {
                     {profile.name}, {title} at {company}
                 </h1>
 
-                <div className="relative flex flex-1 flex-col justify-center gap-6 py-8 lg:gap-8 lg:py-8">
+                <div className="relative flex flex-1 flex-col justify-center gap-6 py-8 lg:gap-6 lg:py-6">
                     <motion.div style={{ y: nameY }} className="relative z-10 order-1">
+                        <TypeLine text="whoami" delay={0.1} className="mb-3 text-sm text-fg-2" />
                         <HeroName first={profile.firstName} last={profile.lastName} />
                     </motion.div>
 
@@ -60,7 +67,7 @@ export function Hero() {
                     />
 
                     <motion.div style={{ y: copyY, opacity: copyOpacity }} className="relative z-10 order-3 max-w-2xl lg:max-w-[46%]">
-                        <p className="font-display text-[clamp(1.75rem,2.8vw,2.9rem)] leading-[1] font-medium tracking-[-0.035em]">
+                        <p className="font-display text-[clamp(1.6rem,2.5vw,2.6rem)] leading-[1.05] font-medium tracking-[-0.035em]">
                             <RevealLines
                                 immediate
                                 delay={0.55}
@@ -71,10 +78,10 @@ export function Hero() {
                                 ]}
                             />
                         </p>
-                        <motion.p {...fadeUp(0.85)} className="mt-4 max-w-lg text-base leading-relaxed text-fg-2">
+                        <motion.p {...fadeUp(0.85)} className="mt-3 max-w-lg text-[0.95rem] leading-relaxed text-fg-2">
                             {hero.summary}
                         </motion.p>
-                        <motion.div {...fadeUp(1)} className="mt-7 flex flex-wrap items-center gap-3">
+                        <motion.div {...fadeUp(1)} className="mt-6 flex flex-wrap items-center gap-3">
                             <Magnetic>
                                 <a
                                     href="#work"
@@ -106,14 +113,6 @@ export function Hero() {
                         </motion.div>
                     </motion.div>
                 </div>
-
-                {/* Explains the 3D object and invites the one interaction it has. */}
-                <motion.p
-                    {...fadeUp(1.3)}
-                    className="pointer-events-none absolute right-[var(--gutter)] bottom-6 z-10 hidden max-w-[15rem] text-right font-mono text-[0.72rem] leading-relaxed text-fg-3 pointer-fine:lg:block"
-                >
-                    The 16×16 favicon bird, rebuilt in 3D. Move your cursor near it.
-                </motion.p>
             </div>
         </section>
     );

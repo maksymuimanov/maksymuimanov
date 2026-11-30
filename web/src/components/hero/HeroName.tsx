@@ -10,10 +10,10 @@ export function HeroName({ first, last }: { first: string; last: string }) {
     return (
         <div
             aria-hidden="true"
-            className="font-display text-[clamp(4rem,21vw,10rem)] leading-[0.8] font-semibold tracking-[-0.04em] select-none [font-stretch:80%] lg:text-[min(15vw,23svh)]"
+            className="font-display text-[clamp(3.6rem,18vw,9rem)] leading-[0.85] font-bold tracking-[-0.055em] select-none lg:text-[min(11.5vw,18.5svh)]"
         >
-            <Line text={first} delay={0.15} />
-            <Line text={last} delay={0.3} className="pl-[0.42em]" />
+            <Line text={first} delay={0.55} />
+            <Line text={last} delay={0.7} className="pl-[0.42em]" />
         </div>
     );
 }

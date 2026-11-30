@@ -33,13 +33,15 @@ export function Navbar() {
                     <nav aria-label="Primary" className="shell flex h-16 items-center justify-between gap-4">
                         <a href="#top" className="group flex items-center gap-3" onClick={closeMenu}>
                             <PixelBird className="size-6 transition-transform duration-500 ease-out-expo group-hover:-rotate-12" />
-                            <span className="eyebrow text-fg">
-                                <RollText text="Maksym Uimanov" />
+                            <span className="font-mono text-xs text-fg">
+                                <span className="text-accent">~/</span>
+                                <RollText text="maksym-uimanov" />
+                                <span aria-hidden="true" className="ml-0.5 inline-block h-3 w-1.5 translate-y-0.5 animate-caret bg-phosphor" />
                             </span>
                         </a>
 
                         <ul className="hidden items-center lg:flex">
-                            {navigation.map((item) => {
+                            {navigation.map((item, i) => {
                                 const isActive = active === item.id;
                                 return (
                                     <li key={item.id}>
@@ -51,6 +53,7 @@ export function Navbar() {
                                                 isActive ? "text-fg" : "text-fg-2 hover:text-fg",
                                             )}
                                         >
+                                            <span className={cn("mr-1.5 tabular-nums", isActive ? "text-accent" : "text-fg-3")}>0{i + 1}</span>
                                             <RollText text={item.label} />
                                             {isActive && (
                                                 <motion.span
@@ -84,7 +87,7 @@ export function Navbar() {
                             </button>
                         </div>
                     </nav>
-                    <motion.div style={{ scaleX: progress }} className="h-px origin-left bg-accent" aria-hidden="true" />
+                    <motion.div style={{ scaleX: progress }} className="h-px origin-left bg-accent md:hidden" aria-hidden="true" />
                 </div>
             </header>
             <MobileMenu open={menuOpen} onClose={closeMenu} />

@@ -12,7 +12,7 @@ export function About() {
     return (
         <section id="about" aria-labelledby="about-title" className="relative pt-28 md:pt-44">
             <div className="shell">
-                <SectionHeader id="about-title" label="About" />
+                <SectionHeader id="about-title" index="02" label="about" />
 
                 <div className="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-12 lg:gap-8">
                     <div className="lg:col-span-9 lg:col-start-4">
@@ -26,7 +26,10 @@ export function About() {
                     <dl className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:col-span-9 lg:col-start-4 lg:grid-cols-4">
                         {about.facts.map((fact, i) => (
                             <FadeIn key={fact.label} delay={i * 0.06} className="bg-bg p-5">
-                                <dt className="eyebrow text-fg-3">{fact.label}</dt>
+                                <dt className="font-mono text-xs text-fg-3">
+                                    {fact.label.toLowerCase().replace(/\s+/g, "_")}
+                                    <span className="text-fg-3/60">:</span>
+                                </dt>
                                 <dd className="mt-3 text-[0.95rem] leading-snug text-fg">{fact.value}</dd>
                             </FadeIn>
                         ))}
@@ -44,7 +47,7 @@ export function About() {
                                 "first:sm:pl-0",
                             )}
                         >
-                            <p className="font-display text-[clamp(3.5rem,7vw,6.5rem)] leading-none font-semibold tracking-[-0.05em] [font-stretch:80%]">
+                            <p className="font-display text-[clamp(3.5rem,7vw,6.5rem)] leading-none font-semibold tracking-[-0.05em]">
                                 <span className="sr-only">
                                     {stat.value}
                                     {stat.suffix}

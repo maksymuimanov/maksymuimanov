@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react";
 import { ThemeProvider } from "@/theme/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { StatusBar } from "@/components/layout/StatusBar";
 import { Hero } from "@/components/hero/Hero";
 import { Work } from "@/components/sections/Work";
 import { About } from "@/components/sections/About";
@@ -34,6 +35,7 @@ function App() {
                     <Contact />
                 </main>
                 <Footer />
+                <StatusBar />
                 <div className="grain" aria-hidden="true" />
             </MotionConfig>
         </ThemeProvider>

@@ -7,7 +7,7 @@ export function Stack() {
     return (
         <section id="stack" aria-labelledby="stack-title" className="relative pt-28 md:pt-44">
             <div className="shell">
-                <SectionHeader id="stack-title" label="Stack" title={["What I", "work with"]} />
+                <SectionHeader id="stack-title" index="04" label="stack" title={["What I", "work with"]} />
             </div>
 
             <div className="mt-16 md:mt-24">

@@ -7,13 +7,13 @@
     <title>Maksym Uimanov · Software Engineer at Allegro</title>
     <meta
       name="description"
-      content="Maksym Uimanov is a software engineer at Allegro in Poznań. He writes Java and Kotlin, publishes Spring Boot libraries to Maven Central and worked on Minecraft mods with 24M+ downloads."
+      content="Maksym Uimanov is a software engineer at Allegro in Poznań. He writes Java and Kotlin, publishes Spring Boot libraries to Maven Central and worked on Minecraft mods with 31M+ downloads."
     />
-    <meta name="theme-color" content="#0b0a09" />
+    <meta name="theme-color" content="#080b09" />
     <meta property="og:title" content="Maksym Uimanov · Software Engineer at Allegro" />
     <meta
       property="og:description"
-      content="Spring Boot libraries on Maven Central and Minecraft mods with 24M+ downloads."
+      content="Spring Boot libraries on Maven Central and Minecraft mods with 31M+ downloads."
     />
     <meta property="og:type" content="website" />
     <!-- Resolve the theme before first paint so there is no flash of the wrong palette. -->
@@ -21,13 +21,12 @@
       (function () {
         try {
           var stored = localStorage.getItem("mu-theme");
-          var theme = stored === "light" || stored === "dark"
-            ? stored
-            : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          // Dark is the primary design; light is an explicit opt-in.
+          var theme = stored === "light" ? "light" : "dark";
           var root = document.documentElement;
           root.classList.toggle("dark", theme === "dark");
           root.style.colorScheme = theme;
-          document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#0b0a09" : "#ece8df");
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#080b09" : "#eef2ee");
         } catch (e) {
           document.documentElement.classList.add("dark");
         }

@@ -13,7 +13,8 @@ export function Work() {
             <div className="shell">
                 <SectionHeader
                     id="work-title"
-                    label="Work"
+                    index="01"
+                    label="work"
                     title={[
                         "Open-source",
                         <>
@@ -23,7 +24,7 @@ export function Work() {
                             </sup>
                         </>,
                     ]}
-                    aside="Two Spring Boot libraries on Maven Central and two Minecraft projects with more than 12 million downloads each."
+                    aside="Two Spring Boot libraries on Maven Central and two Minecraft projects with more than 31 million downloads combined."
                 />
             </div>
             <div ref={stackRef} className="shell relative mt-16 flex flex-col gap-6 md:mt-24">

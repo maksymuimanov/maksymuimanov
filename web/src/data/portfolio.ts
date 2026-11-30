@@ -44,12 +44,12 @@ export type SectionId = (typeof navigation)[number]["id"];
 
 export const hero = {
     summary:
-        "Mostly Java and Kotlin. I've published two Spring Boot libraries to Maven Central and spent over two years on Team Temporal, working on Minecraft mods with more than 24 million downloads between them.",
+        "Mostly Java and Kotlin. I've published two Spring Boot libraries to Maven Central and spent over two years on Team Temporal, working on Minecraft mods with more than 31 million downloads between them.",
 };
 
 export const about = {
     intro:
-        "I'm Maksym, a software engineer at Allegro, based in Poznań. Before that I spent over two years on Team Temporal, maintaining Temporal API and Extra Compat, two Minecraft projects with more than 12 million downloads each. I've also written two Spring Boot libraries, JPyxie and Conditionals Spring Boot, and published both on Maven Central.",
+        "I'm Maksym, a software engineer at Allegro, based in Poznań. Before that I spent over two years on Team Temporal, maintaining Temporal API and Extra Compat, two Minecraft projects with more than 31 million downloads combined. I've also written two Spring Boot libraries, JPyxie and Conditionals Spring Boot, and published both on Maven Central.",
     facts: [
         { label: "Based in", value: "Poznań, Poland" },
         { label: "Works at", value: "Allegro" },
@@ -57,7 +57,7 @@ export const about = {
         { label: "Main stack", value: "Java, Kotlin, Spring Boot" },
     ],
     stats: [
-        { value: 24, suffix: "M+", label: "downloads across Temporal API and Extra Compat" },
+        { value: 31, suffix: "M+", label: "downloads across Temporal API and Extra Compat" },
         { value: 10, suffix: "×", label: "less boilerplate with Temporal API" },
         { value: 2, suffix: "", label: "libraries on Maven Central" },
         { value: 30, suffix: "+", label: "students taught at Young Coder School" },
@@ -66,9 +66,28 @@ export const about = {
 
 export type ProjectLink = { label: string; href: string };
 
-export type ProjectVisual =
-    | { kind: "image"; src: string; alt: string }
-    | { kind: "code"; file: string; code: string; alt: string };
+/**
+ * Architecture diagrams are drawn in a 600 × 380 coordinate space.
+ * Only real components of each project appear in them.
+ */
+export type DiagramNode = {
+    id: string;
+    label: string;
+    detail?: string;
+    /** Rows listed inside the node (sub-components). */
+    items?: string[];
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    kind?: "core" | "external";
+};
+
+export type Diagram = {
+    nodes: DiagramNode[];
+    edges: [from: string, to: string][];
+    caption: string;
+};
 
 export type Project = {
     slug: string;
@@ -76,12 +95,16 @@ export type Project = {
     category: string;
     period: string;
     tagline: string;
-    description: string;
+    problem: string;
+    approach: string;
     highlights: string[];
     metric?: { value: string; label: string };
     stack: string[];
     links: ProjectLink[];
-    visual: ProjectVisual;
+    icon?: { src: string; alt: string };
+    diagram: Diagram;
+    /** Real usage of the project, shown as a second tab next to the diagram. */
+    code?: { file: string; code: string; alt: string };
 };
 
 export const projects: Project[] = [
@@ -91,10 +114,12 @@ export const projects: Project[] = [
         category: "Library",
         period: "Maven Central",
         tagline: "Run Python scripts from Java.",
-        description:
-            "A library for running Python scripts inside Java applications. You choose how a script runs: GraalVM, JEP, Jython, a separate process, or a remote call over REST or gRPC.",
+        problem:
+            "A Java application that needs Python has to pick one way to run it (GraalPy, JEP, Jython, a separate process or a remote service) and integrate it on its own.",
+        approach:
+            "One PythonProcessor API in front of six interchangeable execution strategies, so the runtime can change without touching the calling code.",
         highlights: [
-            "A single PythonProcessor with six interchangeable execution strategies.",
+            "Six strategies: GraalVM/GraalPy, JEP, Jython, Process API, REST and gRPC.",
             "Published on Maven Central, with CI/CD and integration tests on Testcontainers.",
         ],
         metric: { value: "6", label: "execution strategies" },
@@ -103,7 +128,29 @@ export const projects: Project[] = [
             { label: "GitHub", href: "https://github.com/maksymuimanov/jpyxie" },
             { label: "Maven Central", href: "https://central.sonatype.com/artifact/io.github.w4t3rcs/spring-boot-python-executor-starter" },
         ],
-        visual: { kind: "image", src: jpyxieImage, alt: "JPyxie logo" },
+        icon: { src: jpyxieImage, alt: "JPyxie logo" },
+        diagram: {
+            caption: "One processor, six interchangeable ways to execute Python.",
+            nodes: [
+                { id: "app", label: "Java app", detail: "Spring Boot", x: 8, y: 158, w: 128, h: 64, kind: "external" },
+                { id: "processor", label: "PythonProcessor", detail: "single API", x: 196, y: 150, w: 168, h: 80, kind: "core" },
+                { id: "graal", label: "GraalVM / GraalPy", x: 424, y: 12, w: 168, h: 40 },
+                { id: "jep", label: "JEP", x: 424, y: 77, w: 168, h: 40 },
+                { id: "jython", label: "Jython", x: 424, y: 142, w: 168, h: 40 },
+                { id: "process", label: "Process API", x: 424, y: 207, w: 168, h: 40 },
+                { id: "rest", label: "REST", x: 424, y: 272, w: 168, h: 40 },
+                { id: "grpc", label: "gRPC", x: 424, y: 328, w: 168, h: 40 },
+            ],
+            edges: [
+                ["app", "processor"],
+                ["processor", "graal"],
+                ["processor", "jep"],
+                ["processor", "jython"],
+                ["processor", "process"],
+                ["processor", "rest"],
+                ["processor", "grpc"],
+            ],
+        },
     },
     {
         slug: "temporal-api",
@@ -111,21 +158,47 @@ export const projects: Project[] = [
         category: "Minecraft framework",
         period: "2023–2025",
         tagline: "Less boilerplate for Minecraft mods.",
-        description:
-            "A framework for Minecraft mod developers. It replaces repetitive setup code with annotations and adds its own event-handling system.",
+        problem: "Minecraft mod development involves a lot of repetitive setup code.",
+        approach:
+            "A framework that sits between mod code and the mod loader, with annotation-based processing and its own event-handling system.",
         highlights: [
             "Cut boilerplate by about 10× and made development roughly 3× faster.",
             "Led a large refactor that shortened release cycles by 40%.",
             "Wrote and maintained the project wiki.",
         ],
-        metric: { value: "12M+", label: "downloads" },
+        metric: { value: "16M+", label: "downloads" },
         stack: ["Java", "Minecraft", "NeoForge", "Forge", "Guava", "Apache Commons", "Gradle"],
         links: [
             { label: "GitHub", href: "https://github.com/maksymuimanov/Temporal-API" },
             { label: "CurseForge", href: "https://www.curseforge.com/minecraft/mc-mods/temporal-api" },
             { label: "Wiki", href: "https://github.com/maksymuimanov/Temporal-API/wiki" },
         ],
-        visual: { kind: "image", src: temporalApiImage, alt: "Temporal API icon: a pixel-art graph on a wooden frame" },
+        icon: { src: temporalApiImage, alt: "Temporal API icon: a pixel-art graph on a wooden frame" },
+        diagram: {
+            caption: "Mods talk to the framework; the framework talks to the loader.",
+            nodes: [
+                { id: "mod", label: "Mod code", detail: "annotated classes", x: 8, y: 64, w: 140, h: 60, kind: "external" },
+                { id: "extra", label: "Extra Compat", detail: "built on it", x: 8, y: 256, w: 140, h: 60, kind: "external" },
+                {
+                    id: "temporal",
+                    label: "Temporal API",
+                    items: ["annotation processing", "event handling"],
+                    x: 210,
+                    y: 112,
+                    w: 180,
+                    h: 156,
+                    kind: "core",
+                },
+                { id: "loader", label: "Forge / NeoForge", detail: "mod loader", x: 448, y: 112, w: 144, h: 60 },
+                { id: "game", label: "Minecraft", x: 448, y: 268, w: 144, h: 48 },
+            ],
+            edges: [
+                ["mod", "temporal"],
+                ["extra", "temporal"],
+                ["temporal", "loader"],
+                ["loader", "game"],
+            ],
+        },
     },
     {
         slug: "extra-compat",
@@ -133,20 +206,41 @@ export const projects: Project[] = [
         category: "Minecraft mod",
         period: "2023–2025",
         tagline: "Makes other Minecraft mods work together.",
-        description:
-            "A Minecraft mod that adds compatibility between other mods. About half of its features started as suggestions from players.",
+        problem: "Many Minecraft mods don't work well together out of the box.",
+        approach:
+            "A dedicated compatibility mod built on Temporal API. About half of its features started as suggestions from players.",
         highlights: [
             "Downloads grew 10× after we shipped the features players had asked for.",
             "Built on Temporal API.",
             "Maintained with the rest of Team Temporal.",
         ],
-        metric: { value: "12M+", label: "downloads" },
+        metric: { value: "15M+", label: "downloads" },
         stack: ["Java", "Minecraft", "NeoForge", "Forge", "Temporal API", "Gradle"],
         links: [
             { label: "GitHub", href: "https://github.com/CyberRat7/Extra_Compat" },
             { label: "CurseForge", href: "https://www.curseforge.com/minecraft/mc-mods/extra-compat" },
         ],
-        visual: { kind: "image", src: extraCompatImage, alt: "Extra Compat icon: a pixel-art treasure chest" },
+        icon: { src: extraCompatImage, alt: "Extra Compat icon: a pixel-art treasure chest" },
+        diagram: {
+            caption: "A compatibility layer between mods, built on the team's own framework.",
+            nodes: [
+                { id: "a", label: "Mod A", x: 8, y: 72, w: 116, h: 44, kind: "external" },
+                { id: "b", label: "Mod B", x: 8, y: 168, w: 116, h: 44, kind: "external" },
+                { id: "c", label: "Mod C", x: 8, y: 264, w: 116, h: 44, kind: "external" },
+                { id: "players", label: "Player suggestions", detail: "≈ half of the features", x: 196, y: 8, w: 188, h: 56, kind: "external" },
+                { id: "compat", label: "Extra Compat", items: ["compatibility features"], x: 196, y: 140, w: 188, h: 100, kind: "core" },
+                { id: "temporal", label: "Temporal API", x: 448, y: 152, w: 144, h: 48 },
+                { id: "loader", label: "Forge / NeoForge", x: 448, y: 284, w: 144, h: 48 },
+            ],
+            edges: [
+                ["a", "compat"],
+                ["b", "compat"],
+                ["c", "compat"],
+                ["players", "compat"],
+                ["compat", "temporal"],
+                ["temporal", "loader"],
+            ],
+        },
     },
     {
         slug: "conditionals-spring-boot",
@@ -154,11 +248,13 @@ export const projects: Project[] = [
         category: "Library",
         period: "Maven Central",
         tagline: "More @Conditional annotations for Spring Boot.",
-        description:
-            "Adds more @Conditional annotations to Spring Boot: property conditions checked by type, plus ones like @ConditionalOnOs and @ConditionalOnPortAvailable.",
+        problem:
+            "Spring Boot's @ConditionalOnProperty compares values as strings, and there are no built-in conditions for things like the operating system or a free port.",
+        approach:
+            "Extra @Conditional annotations: property conditions checked by type, plus conditions on the runtime environment.",
         highlights: [
             "Property conditions for chars, numbers, strings, collections, maps, durations and enums.",
-            "Conditions on the runtime environment, such as the operating system or whether a port is free.",
+            "Environment conditions such as @ConditionalOnOs and @ConditionalOnPortAvailable.",
             "Published on Maven Central.",
         ],
         stack: ["Java", "Spring Boot", "Maven"],
@@ -166,8 +262,34 @@ export const projects: Project[] = [
             { label: "GitHub", href: "https://github.com/maksymuimanov/conditionals-spring-boot" },
             { label: "Maven Central", href: "https://central.sonatype.com/artifact/io.github.maksymuimanov/conditionals-spring-boot" },
         ],
-        visual: {
-            kind: "code",
+        diagram: {
+            caption: "Spring checks every condition while building the context. The bean is registered only if all of them match.",
+            nodes: [
+                { id: "bean", label: "@Bean method", x: 208, y: 8, w: 188, h: 44, kind: "external" },
+                { id: "props", label: "application.properties", x: 8, y: 120, w: 156, h: 52, kind: "external" },
+                { id: "env", label: "Runtime environment", detail: "OS, ports", x: 8, y: 236, w: 156, h: 60, kind: "external" },
+                {
+                    id: "conditions",
+                    label: "Conditions",
+                    items: ["@ConditionalOnOs", "@ConditionalOnPortAvailable", "@ConditionalOn…Property"],
+                    x: 196,
+                    y: 112,
+                    w: 212,
+                    h: 188,
+                    kind: "core",
+                },
+                { id: "registered", label: "Bean registered", detail: "all match", x: 452, y: 128, w: 140, h: 56 },
+                { id: "skipped", label: "Bean skipped", detail: "any fails", x: 452, y: 236, w: 140, h: 56 },
+            ],
+            edges: [
+                ["bean", "conditions"],
+                ["props", "conditions"],
+                ["env", "conditions"],
+                ["conditions", "registered"],
+                ["conditions", "skipped"],
+            ],
+        },
+        code: {
             file: "Config.java",
             alt: "Java configuration class using Conditionals Spring Boot annotations",
             code: `@Configuration
@@ -213,7 +335,7 @@ export const experience: Experience[] = [
         org: "Team Temporal",
         context: "Minecraft modding team",
         points: [
-            "Led Temporal API and Extra Compat, two projects with 12M+ downloads each.",
+            "Led Temporal API (16M+ downloads) and Extra Compat (15M+ downloads).",
             "Designed Temporal API's modular framework, which cut boilerplate by 10× and made development about 3× faster.",
             "Shipped the Extra Compat features players had asked for, after which its downloads grew 10×.",
             "Led a major refactor that shortened release cycles by 40%.",

@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 export function StatusDot({ className }: { className?: string }) {
     return (
         <span className={cn("relative inline-flex size-2 shrink-0", className)} aria-hidden="true">
-            <span className="absolute inset-0 animate-pulse-dot rounded-full bg-accent" />
-            <span className="relative size-2 rounded-full bg-accent" />
+            <span className="absolute inset-0 animate-pulse-dot rounded-full bg-phosphor" />
+            <span className="relative size-2 rounded-full bg-phosphor" />
         </span>
     );
 }
